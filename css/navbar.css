@@ -1,0 +1,312 @@
+/*
+ * Velune – logo and navbar.
+ * Loaded AFTER styles.css. Every rule is scoped under .site-header
+ * (plus a few page-level helpers at the top), so nothing else on the page changes.
+ */
+
+/* ---------- Page-level helpers ---------- */
+
+/* Height of the sticky header. Also used by offices.css (sticky gallery). */
+:root {
+  --site-header-height: 72px;
+}
+
+/* Smooth scrolling for the nav links (not for people who prefer less motion). */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+/* Keep headings from hiding under the sticky header after a nav click. */
+#top,
+#offices,
+#contact {
+  scroll-margin-top: calc(var(--site-header-height) + 16px);
+}
+
+/* "Skip to content": hidden until it gets keyboard focus. */
+.site-skip {
+  position: absolute;
+  top: -100px;
+  left: 16px;
+  z-index: 100;
+  padding: 12px 20px;
+  border-radius: 3px;
+  background: var(--navy);
+  color: #fff;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.site-skip:focus-visible {
+  top: 12px;
+  outline: 3px solid var(--chartreuse);
+  outline-offset: 2px;
+}
+
+/* ---------- Header bar ---------- */
+
+/* Overrides the global `header` rule (fixed width, padding, flex) of styles.css. */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  display: block;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  background: rgba(229, 241, 250, 0.85);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border);
+}
+
+/* No blur support: use a solid colour so text stays readable. */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .site-header {
+    background: var(--ice);
+  }
+}
+
+/* Inner wrapper: same width and side margins as the footer. */
+.site-header .site-header-inner {
+  display: flex;
+  align-items: center;
+  gap: 8px 28px;
+  width: min(1200px, 90%);
+  min-height: var(--site-header-height);
+  margin-inline: auto;
+}
+
+/* ---------- Logo ---------- */
+
+.site-header .site-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  margin-right: auto; /* pushes the navigation to the right */
+  color: var(--navy);
+  text-decoration: none;
+}
+
+.site-header .site-logo-mark {
+  flex: none;
+  width: 36px;
+  height: 36px;
+}
+
+.site-header .site-logo-bg {
+  fill: var(--blue);
+}
+
+.site-header .site-logo-v {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 4;
+  stroke-linecap: round;
+}
+
+.site-header .site-logo-dot {
+  fill: var(--chartreuse);
+}
+
+.site-header .site-logo-word {
+  font-size: 30px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -1px;
+  color: var(--navy);
+}
+
+.site-header .site-logo-word span {
+  color: var(--blue);
+}
+
+/* ---------- Links and button ---------- */
+
+.site-header nav {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+}
+
+.site-header .site-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  border-bottom: 2px solid transparent; /* room for the active underline */
+  font-size: 16px;
+  color: var(--navy);
+  text-decoration: none;
+}
+
+/* Active section: 2px blue underline (set by js/navbar.js, or "page" on the details page). */
+.site-header .site-link[aria-current="true"],
+.site-header .site-link[aria-current="page"] {
+  border-bottom-color: var(--blue);
+  font-weight: 700;
+}
+
+.site-header .site-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  margin: 0;
+  padding: 10px 22px;
+  white-space: nowrap;
+}
+
+@media (hover: hover) {
+  .site-header .site-link:hover {
+    color: var(--blue);
+  }
+
+  /* Keep the button text white (global nav a:hover would turn it blue). */
+  .site-header .site-cta:hover {
+    color: #fff;
+  }
+}
+
+/* Visible keyboard focus */
+.site-header a:focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: 3px;
+  border-radius: 3px;
+}
+
+/* ---------- Hamburger button (hidden on desktop and without JavaScript) ---------- */
+
+.site-header .nav-toggle {
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  width: 44px;
+  height: 44px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  cursor: pointer;
+}
+
+.site-header .nav-toggle:focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: 2px;
+}
+
+/* Three bars drawn with CSS, in the normal text colour. */
+.site-header .nav-toggle-bar {
+  display: block;
+  width: 22px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--navy);
+}
+
+/* Open: the bars turn into an X (the middle bar disappears). */
+.site-header .nav-toggle[aria-expanded="true"] .nav-toggle-bar:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+}
+
+.site-header .nav-toggle[aria-expanded="true"] .nav-toggle-bar:nth-child(2) {
+  opacity: 0;
+}
+
+.site-header .nav-toggle[aria-expanded="true"] .nav-toggle-bar:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .site-header .nav-toggle-bar {
+    transition: transform 0.2s, opacity 0.2s;
+  }
+}
+
+/* ---------- Below 768px ---------- */
+
+@media (max-width: 767px) {
+  /* Row: logo | Book now | menu button. The links live in a panel under the header. */
+  .site-header .site-cta {
+    order: 1;
+    padding-inline: 18px;
+  }
+
+  .js .site-header .nav-toggle {
+    display: inline-flex;
+    order: 2;
+    margin-right: -10px; /* the bars, not the 44px button, line up with the page edge */
+  }
+
+  .site-header .site-logo-word {
+    font-size: 26px;
+  }
+
+  .site-header .site-header-inner {
+    gap: 8px 12px;
+  }
+
+  /* Menu panel: full width, directly under the header, does not push the page down. */
+  .js .site-header nav {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    display: none;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    padding: 0 5%; /* same side margins as the header content */
+    background: #fff;
+    border-bottom: 1px solid var(--border);
+    box-shadow: 0 12px 24px rgba(16, 29, 53, 0.1);
+  }
+
+  .js .site-header nav.is-open {
+    display: flex;
+  }
+
+  .js .site-header nav .site-link {
+    min-height: 52px;
+    border-top: 1px solid var(--border); /* thin divider between links */
+    border-bottom: 0;
+    font-size: 18px;
+  }
+
+  .js .site-header nav .site-link:first-child {
+    border-top: 0;
+  }
+
+  /* Current page / section: blue bold text (the underline does not suit a list). */
+  .js .site-header nav .site-link[aria-current] {
+    color: var(--blue);
+  }
+
+  .js .site-header nav a:focus-visible {
+    outline-offset: -3px; /* keep the ring inside the panel */
+  }
+
+  /* No JavaScript: the links stay visible as a second row, spread evenly. */
+  html:not(.js) {
+    --site-header-height: 113px;
+  }
+
+  html:not(.js) .site-header .site-header-inner {
+    flex-wrap: wrap;
+    min-height: 0;
+    padding-block: 8px;
+    gap: 4px 12px;
+  }
+
+  html:not(.js) .site-header nav {
+    order: 3;
+    justify-content: space-around;
+    width: 100%;
+    gap: 8px;
+  }
+}

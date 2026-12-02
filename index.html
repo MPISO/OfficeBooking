@@ -1,167 +1,101 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<link rel="stylesheet" href="css/styles.css">
+<link rel="stylesheet" href="css/navbar.css">
+<link rel="stylesheet" href="css/offices.css">
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-
   <title>Velune. | Workspaces in Helsinki</title>
-
-  <link rel="stylesheet" href="css/styles.css">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2036%2036%22%3E%3Crect%20width%3D%2236%22%20height%3D%2236%22%20rx%3D%229%22%20fill%3D%22%232855ff%22%2F%3E%3Cpath%20d%3D%22M10%2012L17%2026M24%2012L17%2026%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%224%22%20stroke-linecap%3D%22round%22%2F%3E%3Ccircle%20cx%3D%2228%22%20cy%3D%228%22%20r%3D%223%22%20fill%3D%22%23d6ef68%22%2F%3E%3C%2Fsvg%3E">
+  <script src="js/navbar.js" defer></script>
+  <script src="js/offices-data.js" defer></script>
+  <script src="js/offices.js" defer></script>
 </head>
-
 <body>
-  <header class="site-header">
-    <a class="logo" href="index.html">
-      <img
-        src="images/Velune.logo.png"
-        alt="Velune. Home"
-      >
+
+<a class="site-skip" href="#main-content">Skip to content</a>
+
+<header class="site-header">
+  <div class="site-header-inner">
+    <a class="site-logo" href="#top" aria-label="Velune, back to top">
+      <svg class="site-logo-mark" viewBox="0 0 36 36" width="36" height="36" aria-hidden="true" focusable="false">
+        <rect class="site-logo-bg" width="36" height="36" rx="9"/>
+        <path class="site-logo-v" d="M10 12L17 26"/>
+        <path class="site-logo-v" d="M24 12L17 26"/>
+        <circle class="site-logo-dot" cx="28" cy="8" r="3"/>
+      </svg>
+      <span class="site-logo-word">Velune<span>.</span></span>
     </a>
 
-    <!-- Contact information below the logo. -->
-    <address class="header-contact">
-      <span>Example Street 12, Helsinki</span>
-      <a href="mailto:hello@velune.example">
-        hello@velune.example
-      </a>
-      <a href="tel:+35891234567">
-        +358 9 123 4567
-      </a>
-    </address>
-  </header>
+    <button type="button" class="nav-toggle" aria-controls="site-nav" aria-expanded="false" aria-label="Open menu">
+      <span class="nav-toggle-bar"></span>
+      <span class="nav-toggle-bar"></span>
+      <span class="nav-toggle-bar"></span>
+    </button>
 
-  <main>
-    <!-- Introduction -->
-    <section class="hero">
-      <div>
-        <p class="eyebrow">Workspaces in Helsinki</p>
+    <nav id="site-nav" aria-label="Main">
+      <a class="site-link" href="#top">Home</a>
+      <a class="site-link" href="#offices">Our spaces</a>
+      <a class="site-link" href="#contact">Contact</a>
+    </nav>
 
-        <h1>Work belongs here.<br>Home is yours.</h1>
+    <a class="button site-cta" href="#offices">Book now</a>
+  </div>
+</header>
 
-        <p>
-          Comfortable workspaces for individuals, small teams
-          and everyone around the same table.
-          Bring your working day here. Leave it here when you head home.
-        </p>
-      </div>
+<main id="main-content">
 
-      <img
-        src="images/helsinki.jpg"
-        alt="Helsinki waterfront with the cathedral overlooking the harbour"
-        width="1365"
-        height="2048"
-      >
-    </section>
+<section class="hero" id="top">
+  <div>
+    <p class="eyebrow">Workspaces in Helsinki</p>
 
-    <!-- Company background -->
-    <section id="about">
-      <h2>A little space between work and home.</h2>
+    <h1>Work belongs here.<br>Home is yours.</h1>
 
-      <p>
-        We are four students who wanted a little distance
-        between the working day and the rest of life.
-        Kitchen tables should have room for more than laptops.
-      </p>
+    <p>
+      Comfortable workspaces for individuals, small teams
+      and everyone around the same table.
+      Bring your working day here. Leave it here when you head home.
+    </p>
 
-      <p>
-        That is why we created Velune.
-        A welcoming place to focus, meet and get things done.
-        When the day is over, home feels like home again.
-      </p>
-    </section>
+    <a class="button" href="#offices">Discover Velune</a>
+  </div>
 
-    <!-- OB-1: Introduce workspace options and link to further details. -->
-    <section id="spaces" class="spaces">
-      <img
-        src="images/frontpageoffice.jpg"
-        alt="Bright meeting room with a shared table and large windows"
-        width="2048"
-        height="1365"
-        loading="lazy"
-      >
+  <img
+    src="images/helsinki.jpg"
+    alt="Helsinki waterfront with the cathedral overlooking the harbour"
+    width="1365"
+    height="2048"
+  >
+</section>
 
-      <div>
-        <p class="eyebrow">Room for your working day</p>
-
-        <h2>So, what do we offer?</h2>
-
-        <p>
-          Coming on your own? Settle into a quiet, modern workspace
-          with an ergonomic chair, a spacious desk and a monitor
-          ready for your laptop. A comfortable setting for a focused day.
-        </p>
-
-        <p>
-          Bringing others? We also offer rooms for small teams
-          and larger groups. Whether you are sharing ideas,
-          holding a meeting or planning a training day,
-          there is space to get everyone together.
-        </p>
-
-        <!-- User story: Compare office prices and capacities.
-             Acceptance criterion: A comparison table on the front page. -->
-        <table class="comparison">
-          <caption>Find the right space for your day</caption>
-
-          <thead>
-            <tr>
-              <th scope="col">Workspace</th>
-              <th scope="col">People</th>
-              <th scope="col">Price</th>
-            </tr>
-          </thead>
-
-          <tbody>
-            <tr>
-              <th scope="row">Focus Desk</th>
-              <td>1</td>
-              <td>€59 / day</td>
-            </tr>
-
-            <tr>
-              <th scope="row">Team Studio</th>
-              <td>2–4</td>
-              <td>€129 / day</td>
-            </tr>
-
-            <tr>
-              <th scope="row">Meeting Suite</th>
-              <td>8–10</td>
-              <td>€249 / half-day</td>
-            </tr>
-          </tbody>
-        </table>
-
-        <a class="button" href="officedetails.html">
-          Explore our spaces
-        </a>
-      </div>
-    </section>
   </main>
 
-  <!-- User story: Find the rental provider's contact information.
-       Acceptance criterion: Contact information appears in the footer. -->
-  <footer id="contact">
-    <h2>Get in touch.</h2>
+<section id="offices" class="offices" aria-labelledby="offices-title">
+  <div class="office-inner">
+    <h2 id="offices-title">Our spaces</h2>
+    <p class="office-intro">From a quiet desk for one to a bright room for the whole team. Compare capacity, location and price, then book a half day or a full day.</p>
 
-    <p>Questions about a space? We are happy to help.</p>
+    <div id="offices-list" class="office-cards"></div>
+
+    <noscript>
+      <p>Please enable JavaScript to see our spaces. You can also write to us at <a href="mailto:hello@velune.example">hello@velune.example</a>.</p>
+    </noscript>
+  </div>
+</section>
+
+  <footer id="contact">
+    <h2>Find us.</h2>
 
     <address>
-      <strong>Velune.</strong><br>
+      Velune.<br>
       Example Street 12, Helsinki<br>
-
-      Email:
-      <a href="mailto:hello@velune.example">
-        hello@velune.example
-      </a><br>
-
-      Phone:
-      <a href="tel:+35891234567">
-        +358 9 123 4567
-      </a>
+      <a href="mailto:hello@velune.example">hello@velune.example</a>
     </address>
 
-    <p>Student project. Company and contact details are fictional.</p>
+    <p>Student project. Company and contact details are fictional. Photos from <a href="https://unsplash.com" target="_blank" rel="noopener">Unsplash</a>.</p>
   </footer>
+
+
 </body>
 </html>

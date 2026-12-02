@@ -1,84 +1,205 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Booking</title>
-    <link rel="stylesheet" href="css/styles.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Book your space | Velune</title>
+  <meta name="description" content="Choose a date, a time and the number of people, and book a Velune workspace in Helsinki. This is a demo: no real booking is made.">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/navbar.css">
+  <link rel="stylesheet" href="css/booking.css">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2036%2036%22%3E%3Crect%20width%3D%2236%22%20height%3D%2236%22%20rx%3D%229%22%20fill%3D%22%232855ff%22%2F%3E%3Cpath%20d%3D%22M10%2012L17%2026M24%2012L17%2026%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%224%22%20stroke-linecap%3D%22round%22%2F%3E%3Ccircle%20cx%3D%2228%22%20cy%3D%228%22%20r%3D%223%22%20fill%3D%22%23d6ef68%22%2F%3E%3C%2Fsvg%3E">
+  <script src="js/navbar.js" defer></script>
+  <script src="js/offices-data.js" defer></script>
+  <script src="js/booking.js" defer></script>
 </head>
-
 <body>
-    <main class="content">
-        <h1>Booking form</h1>
-        <p>Fields marked with an asterisk (*) are required</p>
-        <form action="#" method="post">
-            <fieldset>
-                <legend>Contact information</legend>
-                <div class="field">
-                    <label for="name">Full name <span class="required">*</span></label>
-                    <input type="text" id="name" name="name" placeholder="First name Surname" autocomplete="name"
-                        maxlength="100" required>
-                </div>
-                <div class="field">
-                    <label for="email">Email<span class="required">*</span></label>
-                    <input type="email" id="email" name="email" placeholder="firstname.surname@mail.com"
-                        autocomplete="email" maxlength="100" required>
-                </div>
-                <div class="field">
-                    <label for="phone">Phone</label>
-                    <input type="tel" id="phone" name="phone" placeholder="+35812345678" autocomplete="phone">
-                </div>
-            </fieldset>
-            <fieldset>
-                <legend>Choose the office *</legend>
-                <label for="office">Choose the office: <span class="required">*</span></label>
-                <select name="office" id="office">
-                    <option value="#">Choose the office</option>
-                    <option value="office1">Office for 5 people</option>
-                    <option value="office2">Office for 10 people</option>
-                    <option value="office3">Office for 15 people</option>
-                </select>
-                <div class="field">
-                    <label for="start-date">Choose the starting date <span class="required">*</span></label>
-                    <input type="date" name="start-date" id="start-date" required>
-                    <span> - </span>
-                    <label for="end-date">Choose the ending date <span class="required">*</span></label>
-                    <input type="date" name="end-date" id="end-date" required>
-                </div>
-                <div class="field">
-                    <label for="person">Choose how many person will attend <span class="required">*</span></label>
-                    <input type="number" name="person" id="person" min="1" max="20" value="1" required>
-                </div>
-                <p>Extra services</p>
-                <div class="choose">
-                    <input type="checkbox" id="lunch" name="lunch" value="lunch">
-                    <label for="lunch">Lunch (15 € per person)</label>
-                </div>
-                <div class="choose">
-                    <input type="checkbox" id="drink" name="drink" value="drink">
-                    <label for="drink">Soft drink (20 €)</span></label>
-                </div>
-                <div class="choose">
-                    <input type="checkbox" id="earplug" name="earplug" value="earplug">
-                    <label for="earplug">Ear plugs (2 €)</span></label>
-                </div>
-                <!-- Huom radio buttonissa, name pitää olla kaikilla sama, jotta radiobutton toimii oikein. -->
-            </fieldset>
-            <fieldset>
-                <legend>Additional request</legend>
-                <div class="field">
-                    <label for="message">Write an additional request</label>
-                    <textarea name="message" id="message" rows="10" placeholder="Write a message"></textarea>
-                </div>
 
-            </fieldset>
-            <div class="buttons">
-                <button type="submit">Submit</button>
-                <button type="reset" class="reset">Reset</button>
+<a class="site-skip" href="#main-content">Skip to content</a>
+
+<header class="site-header">
+  <div class="site-header-inner">
+    <a class="site-logo" href="index.html" aria-label="Velune, back to the front page">
+      <svg class="site-logo-mark" viewBox="0 0 36 36" width="36" height="36" aria-hidden="true" focusable="false">
+        <rect class="site-logo-bg" width="36" height="36" rx="9"/>
+        <path class="site-logo-v" d="M10 12L17 26"/>
+        <path class="site-logo-v" d="M24 12L17 26"/>
+        <circle class="site-logo-dot" cx="28" cy="8" r="3"/>
+      </svg>
+      <span class="site-logo-word">Velune<span>.</span></span>
+    </a>
+
+    <button type="button" class="nav-toggle" aria-controls="site-nav" aria-expanded="false" aria-label="Open menu">
+      <span class="nav-toggle-bar"></span>
+      <span class="nav-toggle-bar"></span>
+      <span class="nav-toggle-bar"></span>
+    </button>
+
+    <nav id="site-nav" aria-label="Main">
+      <a class="site-link" href="index.html">Home</a>
+      <a class="site-link" href="index.html#offices" aria-current="page">Our spaces</a>
+      <a class="site-link" href="#contact">Contact</a>
+    </nav>
+
+    <a class="button site-cta" href="index.html#offices">Book now</a>
+  </div>
+</header>
+
+<main id="main-content" class="booking-page">
+
+  <h1>Book your space</h1>
+
+  <noscript>
+    <p class="booking-noscript">Please enable JavaScript to book a space.</p>
+  </noscript>
+
+  <!-- Shown by js/booking.js when ?office= is missing or unknown. The list is built from our own data. -->
+  <section id="booking-missing" class="booking-card booking-missing" aria-labelledby="booking-missing-title" hidden>
+    <h2 id="booking-missing-title">Choose a space</h2>
+    <p id="booking-missing-text"></p>
+    <ul id="booking-missing-list" class="booking-missing-list"></ul>
+    <p class="booking-missing-back"><a href="index.html">Go to the front page</a></p>
+  </section>
+
+  <!-- Hidden until js/booking.js has found the office. Form on the left, summary on the right (on phones: summary first). -->
+  <div id="booking-layout" class="booking-layout" hidden>
+
+    <form id="booking-form" class="booking-card booking-form" novalidate>
+      <p class="booking-intro">All fields are required unless marked optional.</p>
+
+      <h2>Space and time</h2>
+
+      <div class="booking-field">
+        <label class="booking-label" for="booking-office">Space</label>
+        <select id="booking-office" class="booking-input booking-select" name="office"></select>
+      </div>
+
+      <div class="booking-field">
+        <label class="booking-label" for="booking-date">Date</label>
+        <p class="booking-hint" id="booking-date-hint">Today or later. Weekends are fine.</p>
+        <input type="date" id="booking-date" class="booking-input" name="date" required aria-describedby="booking-date-hint">
+        <p class="booking-error" id="booking-err-date" hidden></p>
+      </div>
+
+      <fieldset class="booking-fieldset booking-field">
+        <legend class="booking-label">Duration</legend>
+        <div class="booking-seg">
+          <div class="booking-seg-option">
+            <input type="radio" id="booking-dur-half" name="duration" value="half" checked>
+            <label class="booking-seg-label" for="booking-dur-half">Half day <span class="booking-seg-sub">4 hours</span></label>
+          </div>
+          <div class="booking-seg-option">
+            <input type="radio" id="booking-dur-full" name="duration" value="full">
+            <label class="booking-seg-label" for="booking-dur-full">Full day <span class="booking-seg-sub">8 hours</span></label>
+          </div>
+        </div>
+      </fieldset>
+
+      <div id="booking-slot-wrap">
+        <fieldset class="booking-fieldset booking-field" id="booking-slot-group" role="radiogroup" aria-required="true">
+          <legend class="booking-label">Time slot</legend>
+          <div class="booking-seg">
+            <div class="booking-seg-option">
+              <input type="radio" id="booking-slot-morning" name="slot" value="morning">
+              <label class="booking-seg-label" for="booking-slot-morning">Morning <span class="booking-seg-sub">08:00–12:00</span></label>
             </div>
-        </form>
-    </main>
-</body>
+            <div class="booking-seg-option">
+              <input type="radio" id="booking-slot-afternoon" name="slot" value="afternoon">
+              <label class="booking-seg-label" for="booking-slot-afternoon">Afternoon <span class="booking-seg-sub">13:00–17:00</span></label>
+            </div>
+          </div>
+          <p class="booking-error" id="booking-err-slot" hidden></p>
+        </fieldset>
+      </div>
 
+      <p id="booking-fulltime" class="booking-fulltime booking-field" hidden><span>Time</span> <strong>08:00–17:00</strong></p>
+
+      <div class="booking-field">
+        <label class="booking-label" for="booking-people">Number of people</label>
+        <p class="booking-hint" id="booking-people-hint"></p>
+        <input type="number" id="booking-people" class="booking-input" name="people" min="1" max="1" step="1" value="1" inputmode="numeric" required aria-describedby="booking-people-hint">
+        <p class="booking-error" id="booking-err-people" hidden></p>
+      </div>
+
+      <h2 class="booking-h2-spaced">Your details</h2>
+
+      <div class="booking-field">
+        <label class="booking-label" for="booking-name">Name</label>
+        <input type="text" id="booking-name" class="booking-input" name="name" autocomplete="name" maxlength="100" required>
+        <p class="booking-error" id="booking-err-name" hidden></p>
+      </div>
+
+      <div class="booking-field">
+        <label class="booking-label" for="booking-email">Email</label>
+        <input type="email" id="booking-email" class="booking-input" name="email" autocomplete="email" maxlength="254" required>
+        <p class="booking-error" id="booking-err-email" hidden></p>
+      </div>
+
+      <div class="booking-field">
+        <label class="booking-label" for="booking-phone">Phone <span class="booking-optional">(optional)</span></label>
+        <input type="tel" id="booking-phone" class="booking-input" name="phone" autocomplete="tel" maxlength="30">
+        <p class="booking-error" id="booking-err-phone" hidden></p>
+      </div>
+
+      <div class="booking-field">
+        <label class="booking-label" for="booking-note">Note to the host <span class="booking-optional">(optional)</span></label>
+        <textarea id="booking-note" class="booking-input booking-textarea" name="note" rows="4" maxlength="300" aria-describedby="booking-note-count"></textarea>
+        <p class="booking-error" id="booking-err-note" hidden></p>
+        <p class="booking-counter" id="booking-note-count">0 / 300 characters</p>
+      </div>
+
+      <div class="booking-field booking-terms-field">
+        <div class="booking-check">
+          <input type="checkbox" id="booking-terms" name="terms" required aria-describedby="booking-terms-text">
+          <label for="booking-terms">I accept the booking terms</label>
+        </div>
+        <p class="booking-terms" id="booking-terms-text">Free cancellation up to 24 hours before the start. This is a fictional demo, so no payment is taken and nothing is stored.</p>
+        <p class="booking-error" id="booking-err-terms" hidden></p>
+      </div>
+
+      <button type="submit" class="button booking-submit">Confirm booking</button>
+    </form>
+
+    <aside class="booking-card booking-summary" aria-labelledby="booking-sum-title">
+      <h2 class="booking-sr" id="booking-sum-title">Your booking</h2>
+      <div class="booking-sum-photo">
+        <img id="booking-sum-img" src="images/frontpageoffice.jpg" alt="" width="800" height="450">
+      </div>
+      <p class="booking-sum-name" id="booking-sum-name"></p>
+      <p class="booking-sum-address" id="booking-sum-address"></p>
+      <dl class="booking-rows" id="booking-sum-rows"></dl>
+    </aside>
+  </div>
+
+  <!-- Shown after a valid submit; replaces the form and the summary. -->
+  <section id="booking-confirm" class="booking-card booking-confirm" aria-labelledby="booking-confirm-title" hidden>
+    <svg class="booking-confirm-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="M7.5 12.5l3 3 6-6.5"/></svg>
+    <h2 id="booking-confirm-title" tabindex="-1">Booking confirmed</h2>
+    <p class="booking-confirm-ref">Your reference <strong class="booking-ref" id="booking-ref"></strong></p>
+    <p class="booking-demo">This is a demo, no real booking was made.</p>
+    <dl class="booking-rows" id="booking-confirm-rows"></dl>
+    <div class="booking-actions">
+      <a class="button" href="index.html">Back to front page</a>
+      <a class="button booking-btn-outline" href="booking.html">Book another space</a>
+    </div>
+  </section>
+
+  <!-- Screen reader announcements (errors, space changed) -->
+  <div id="booking-live" class="booking-sr" aria-live="polite"></div>
+
+</main>
+
+  <footer id="contact">
+    <h2>Find us.</h2>
+
+    <address>
+      Velune.<br>
+      Example Street 12, Helsinki<br>
+      <a href="mailto:hello@velune.example">hello@velune.example</a>
+    </address>
+
+    <p>Student project. Company and contact details are fictional. Photos from <a href="https://unsplash.com" target="_blank" rel="noopener">Unsplash</a>.</p>
+  </footer>
+
+</body>
 </html>

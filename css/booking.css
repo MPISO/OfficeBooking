@@ -1,0 +1,611 @@
+/*
+ * Velune – booking page (booking.html).
+ * Loaded AFTER styles.css and navbar.css. Colours and font come from the variables
+ * in styles.css. Every class starts with "booking-", and the few element rules are
+ * scoped under .booking-page, so nothing on the other pages changes.
+ */
+
+.booking-page {
+  --booking-error: #b00020; /* 7:1 on white, 5.9:1 on the ice background */
+  padding-block: 32px 64px;
+}
+
+@media (min-width: 900px) {
+  .booking-page {
+    padding-block: 48px 96px;
+  }
+}
+
+/* Author display rules would otherwise beat the hidden attribute. */
+.booking-page [hidden] {
+  display: none !important;
+}
+
+.booking-page h1 {
+  margin: 0 0 24px;
+  font-size: clamp(28px, 1.2rem + 1.6vw, 40px); /* 28px phone -> 40px desktop, then stops */
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+}
+
+.booking-page h2 {
+  margin: 0 0 16px;
+  font-size: 20px;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+}
+
+/* Text for screen readers only */
+.booking-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.booking-noscript {
+  padding: 20px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: #fff;
+}
+
+/* ---------- Layout ---------- */
+
+.booking-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr); /* phone and tablet: one column, summary first */
+  gap: 24px;
+  align-items: start; /* a stretched grid item cannot be sticky */
+}
+
+.booking-summary {
+  order: -1;
+}
+
+@media (min-width: 900px) {
+  .booking-layout {
+    grid-template-columns: minmax(0, 1fr) minmax(300px, 380px);
+    gap: 40px;
+  }
+
+  .booking-summary {
+    order: 0;
+    position: sticky;
+    top: calc(var(--site-header-height) + 24px);
+    z-index: 1; /* below the header (z-index 50) */
+  }
+}
+
+.booking-card {
+  min-width: 0;
+  padding: 20px 16px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 1px 3px rgba(16, 29, 53, 0.06);
+}
+
+@media (min-width: 640px) {
+  .booking-card {
+    padding: 28px;
+  }
+}
+
+/* Focused fields must not hide under the sticky header. */
+.booking-page input,
+.booking-page select,
+.booking-page textarea,
+.booking-page fieldset,
+.booking-confirm h2 {
+  scroll-margin-top: calc(var(--site-header-height) + 24px);
+}
+
+/* ---------- Form fields ---------- */
+
+.booking-intro {
+  margin: 0 0 20px;
+  font-size: 15px;
+}
+
+.booking-h2-spaced {
+  margin-top: 32px !important;
+  padding-top: 24px;
+  border-top: 1px solid var(--border);
+}
+
+.booking-field {
+  margin: 0 0 20px;
+}
+
+.booking-label {
+  display: block;
+  width: 100%;
+  margin: 0 0 6px;
+  padding: 0;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.4;
+  color: var(--navy);
+}
+
+.booking-optional {
+  color: var(--muted);
+  font-weight: 400;
+}
+
+.booking-hint {
+  margin: 0 0 8px;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+/* Text inputs, date, number, select, textarea: 48px high, 16px text (no iPhone zoom). */
+.booking-input {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  min-height: 48px;
+  padding: 10px 14px;
+  border: 1.5px solid var(--muted); /* 7:1, so the field edge is easy to see */
+  border-radius: 6px;
+  background: #fff;
+  color: var(--navy);
+  font: inherit;
+  font-size: 16px;
+  line-height: 1.4;
+}
+
+.booking-input[type="date"] {
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.booking-select {
+  -webkit-appearance: none;
+  appearance: none;
+  padding-right: 44px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23101d35' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 14px center;
+  background-size: 18px;
+}
+
+.booking-textarea {
+  min-height: 112px;
+  resize: vertical;
+}
+
+.booking-input:focus-visible,
+.booking-check input:focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: 2px;
+}
+
+.booking-input[aria-invalid="true"] {
+  border-color: var(--booking-error);
+  box-shadow: inset 4px 0 0 var(--booking-error); /* a second cue besides the colour */
+}
+
+.booking-counter {
+  margin: 4px 0 0;
+  color: var(--muted);
+  font-size: 13px;
+  text-align: right;
+}
+
+/* ---------- Error text: red, bold, with an icon and a hidden "Error:" for screen readers ---------- */
+
+.booking-error {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin: 6px 0 0;
+  color: var(--booking-error);
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.booking-icon,
+.booking-confirm-icon {
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.booking-icon {
+  width: 18px;
+  height: 18px;
+  margin-top: 2px;
+}
+
+/* ---------- Radio groups (segmented control) ---------- */
+
+.booking-fieldset {
+  min-width: 0;
+  padding: 0;
+  border: 0;
+}
+
+.booking-seg {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+  padding: 4px;
+  border: 1.5px solid var(--border);
+  border-radius: 14px;
+  background: var(--ice);
+}
+
+.booking-fieldset[aria-invalid="true"] .booking-seg {
+  border-color: var(--booking-error);
+}
+
+.booking-seg-option {
+  position: relative;
+}
+
+/* The real radio button covers the whole option (invisible), so the whole area is clickable. */
+.booking-seg-option input {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.booking-seg-label {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 52px;
+  padding: 8px 6px;
+  border-radius: 10px;
+  color: var(--navy);
+  font-weight: 700;
+  line-height: 1.3;
+  text-align: center;
+}
+
+.booking-seg-sub {
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 400;
+  white-space: nowrap;
+}
+
+/* Selected: blue pill, white text (5.5:1). */
+.booking-seg-option input:checked + .booking-seg-label {
+  background: var(--blue);
+  color: #fff;
+  box-shadow: 0 2px 8px rgba(40, 85, 255, 0.3);
+}
+
+.booking-seg-option input:checked + .booking-seg-label .booking-seg-sub {
+  color: rgba(255, 255, 255, 0.92);
+}
+
+.booking-seg-option input:focus-visible + .booking-seg-label {
+  outline: 3px solid var(--navy);
+  outline-offset: 2px;
+}
+
+@media (hover: hover) {
+  .booking-seg-option input:not(:checked):hover + .booking-seg-label {
+    background: #fff;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .booking-seg-label {
+    transition: background-color 0.18s, color 0.18s;
+  }
+}
+
+/* Windows high contrast mode removes background colours: mark the choice with a border. */
+@media (forced-colors: active) {
+  .booking-seg-option input:checked + .booking-seg-label {
+    outline: 3px solid Highlight;
+  }
+}
+
+.booking-fulltime {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 52px;
+  padding: 10px 16px;
+  border: 1.5px solid var(--border);
+  border-radius: 10px;
+  background: var(--ice);
+  color: var(--navy);
+}
+
+/* ---------- Terms checkbox ---------- */
+
+.booking-check {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.booking-check input {
+  flex: none;
+  width: 24px;
+  height: 24px;
+  margin: 10px 0 0; /* the 44px tall row is centred on the box */
+  accent-color: var(--blue);
+  cursor: pointer;
+}
+
+.booking-check label {
+  display: block;
+  min-height: 44px;
+  padding-block: 8px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.booking-terms {
+  margin: 0 0 0 36px;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.booking-terms-field .booking-error {
+  margin-left: 36px;
+}
+
+/* ---------- Buttons ---------- */
+
+.booking-page .button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  margin: 0;
+  border: 0;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.booking-page .button:focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: 3px;
+}
+
+.booking-submit {
+  width: 100%;
+  min-height: 52px !important;
+  margin-top: 8px !important;
+}
+
+@media (min-width: 640px) {
+  .booking-submit {
+    width: auto;
+    padding-inline: 40px;
+  }
+}
+
+.booking-page .booking-btn-outline {
+  border: 1.5px solid var(--navy);
+  background: transparent;
+  color: var(--navy);
+}
+
+.booking-page .booking-btn-outline:hover {
+  background: var(--navy);
+  color: #fff;
+}
+
+/* ---------- Summary card ---------- */
+
+.booking-sum-photo {
+  aspect-ratio: 16 / 9;
+  max-height: 200px;
+  overflow: hidden;
+  border-radius: 8px;
+  background: var(--border);
+}
+
+.booking-sum-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.booking-sum-name {
+  margin: 16px 0 2px;
+  color: var(--navy);
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+.booking-sum-address {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+/* Rows of "label ... value" (summary and confirmation) */
+.booking-rows {
+  margin: 16px 0 0;
+}
+
+.booking-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 2px 16px;
+  padding: 10px 0;
+  border-top: 1px solid var(--border);
+}
+
+.booking-row dt {
+  color: var(--muted);
+  font-size: 15px;
+}
+
+.booking-row dd {
+  margin: 0;
+  color: var(--navy);
+  font-weight: 700;
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+
+.booking-row dd.booking-placeholder {
+  color: var(--muted);
+  font-style: italic;
+  font-weight: 400;
+}
+
+.booking-row-total {
+  align-items: baseline;
+  border-top: 2px solid var(--navy);
+}
+
+.booking-row-total dt {
+  color: var(--navy);
+  font-weight: 700;
+}
+
+.booking-row-total dd {
+  font-size: 26px;
+  line-height: 1.2;
+}
+
+/* ---------- Missing office ---------- */
+
+.booking-missing {
+  max-width: 640px;
+}
+
+.booking-missing-list {
+  display: grid;
+  gap: 12px;
+  margin: 0 0 20px;
+  padding: 0;
+  list-style: none;
+}
+
+.booking-missing-list a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 52px;
+  padding: 8px 16px;
+  border: 1.5px solid var(--border);
+  border-radius: 8px;
+  background: var(--ice);
+  color: var(--navy);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.booking-missing-list a:hover {
+  border-color: var(--blue);
+  color: var(--blue);
+}
+
+.booking-missing-list a:focus-visible,
+.booking-missing-back a:focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: 3px;
+}
+
+.booking-missing-list small {
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 400;
+}
+
+.booking-missing-back {
+  margin: 0;
+}
+
+.booking-missing-back a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--blue);
+  font-weight: 700;
+}
+
+/* ---------- Confirmation ---------- */
+
+.booking-confirm {
+  max-width: 640px;
+}
+
+.booking-confirm-icon {
+  display: block;
+  width: 48px;
+  height: 48px;
+  margin-bottom: 12px;
+  color: var(--blue);
+}
+
+.booking-page .booking-confirm h2 {
+  margin-bottom: 8px;
+  font-size: clamp(24px, 1.1rem + 1vw, 30px);
+  letter-spacing: -0.02em;
+}
+
+.booking-confirm h2:focus {
+  outline: none; /* focus is moved here for screen readers; it is not a control */
+}
+
+.booking-confirm-ref {
+  margin: 0 0 16px;
+  color: var(--navy);
+}
+
+.booking-ref {
+  display: inline-block;
+  margin-left: 8px;
+  padding: 4px 14px;
+  border-radius: 6px;
+  background: var(--chartreuse);
+  font-size: 22px;
+  letter-spacing: 0.08em;
+}
+
+.booking-demo {
+  margin: 0 0 8px;
+  padding: 12px 16px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--ice);
+  color: var(--navy);
+  font-weight: 700;
+}
+
+.booking-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+@media (max-width: 479px) {
+  .booking-actions .button {
+    width: 100%;
+  }
+}

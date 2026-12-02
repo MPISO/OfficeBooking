@@ -9,6 +9,23 @@
 </head>
 
 <body>
+    <header class="site-header">
+        <a class="logo" href="index.html">
+            <img src="images/Velune.logo.png" alt="Velune. Home">
+        </a>
+
+        <!-- Contact information below the logo. -->
+        <address class="header-contact">
+            <span>Example Street 12, Helsinki</span>
+            <a href="mailto:hello@velune.example">
+                hello@velune.example
+            </a>
+            <a href="tel:+35891234567">
+                +358 9 123 4567
+            </a>
+        </address>
+    </header>
+
     <main class="content">
         <h1>Booking form</h1>
         <p>Fields marked with an asterisk (*) are required</p>
@@ -35,9 +52,9 @@
                 <label for="office">Choose the office: <span class="required">*</span></label>
                 <select name="office" id="office">
                     <option value="#">Choose the office</option>
-                    <option value="office1">Office for 5 people</option>
-                    <option value="office2">Office for 10 people</option>
-                    <option value="office3">Office for 15 people</option>
+                    <option value="office1">Focus Desk</option>
+                    <option value="office2">Team Room</option>
+                    <option value="office3">Harbour Room</option>
                 </select>
                 <div class="field">
                     <label for="start-date">Choose the starting date <span class="required">*</span></label>
@@ -63,7 +80,6 @@
                     <input type="checkbox" id="earplug" name="earplug" value="earplug">
                     <label for="earplug">Ear plugs (2 €)</span></label>
                 </div>
-                <!-- Huom radio buttonissa, name pitää olla kaikilla sama, jotta radiobutton toimii oikein. -->
             </fieldset>
             <fieldset>
                 <legend>Additional request</legend>
@@ -79,6 +95,28 @@
             </div>
         </form>
     </main>
+    <footer id="contact">
+        <h2>Get in touch.</h2>
+
+        <p>Questions about a space? We are happy to help.</p>
+
+        <address>
+            <strong>Velune.</strong><br>
+            Example Street 12, Helsinki<br>
+
+            Email:
+            <a href="mailto:hello@velune.example">
+                hello@velune.example
+            </a><br>
+
+            Phone:
+            <a href="tel:+35891234567">
+                +358 9 123 4567
+            </a>
+        </address>
+
+        <p>Student project. Company and contact details are fictional.</p>
+    </footer>
 </body>
 
 </html>

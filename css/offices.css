@@ -1,0 +1,738 @@
+/*
+ * Velune – offices: cards on the home page, details page of one office.
+ * Loaded AFTER styles.css. Every rule is scoped under #offices (home page) or
+ * .office-page (details page) and uses classes that start with "office-",
+ * so nothing else changes. Colours and font come from the variables in styles.css.
+ */
+
+/* ======================================================================
+   SHARED: white band, edge to edge (home page and details page)
+   It sits outside the width-limited area, so it is as wide as the page.
+   No overflow or clip-path here: they would break the sticky gallery.
+   ====================================================================== */
+
+#offices,
+.office-page .office-band {
+  padding-block: 40px 56px;
+  background: #fff;
+}
+
+@media (min-width: 900px) {
+  #offices,
+  .office-page .office-band {
+    padding-block: 64px 80px;
+  }
+}
+
+/* Inner wrapper: same width and side margins as header, hero and footer. */
+#offices .office-inner,
+.office-page .office-inner {
+  width: min(1200px, 90%);
+  margin-inline: auto;
+}
+
+/* Details page: the switcher sits right under the sticky header (32px above it,
+   40px on desktop), and there is a little less space under the last button. */
+.office-page .office-band {
+  padding-top: 32px;
+  padding-bottom: 56px;
+}
+
+@media (min-width: 900px) {
+  .office-page .office-band {
+    padding-top: 40px;
+    padding-bottom: 64px;
+  }
+}
+
+/* The details page <main> must not limit the width (the white band is full width). */
+.office-page {
+  width: 100%;
+  margin: 0;
+}
+
+/* ======================================================================
+   HOME PAGE: heading and small cards
+   ====================================================================== */
+
+#offices h2 {
+  margin-bottom: 16px;
+  font-size: clamp(28px, 1.2rem + 1.6vw, 40px); /* 28px phone -> 40px desktop, then stops */
+}
+
+#offices .office-intro {
+  max-width: 60ch;
+  margin-bottom: 40px;
+  font-size: 18px;
+}
+
+#offices noscript p {
+  padding: 20px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: var(--ice);
+}
+
+/* Grid: 1 column on phones, 2 from 640px, 3 from 1000px. Cards in a row are equally tall. */
+#offices .office-cards {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+}
+
+@media (min-width: 640px) {
+  #offices .office-cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1000px) {
+  #offices .office-cards {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* One card. Only the button is a link. */
+#offices .office-card {
+  display: flex;
+  flex-direction: column;
+  padding: 0; /* the photo touches the card edges; only the text part has padding */
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 1px 3px rgba(16, 29, 53, 0.06);
+}
+
+#offices .office-card-photo {
+  aspect-ratio: 4 / 3;
+  overflow: hidden; /* clips the zoomed photo to the card's rounded top corners (home page only) */
+  border-radius: 11px 11px 0 0; /* card radius 12px minus its 1px border */
+  background: var(--ice);
+}
+
+#offices .office-card-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* The body fills the rest of the card, so the button can sit at the bottom. */
+#offices .office-card-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: 20px;
+}
+
+@media (min-width: 1000px) {
+  #offices .office-card-body {
+    padding: 24px;
+  }
+}
+
+#offices .office-tag {
+  align-self: flex-start;
+  margin: 0 0 12px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--chartreuse);
+}
+
+#offices h3 {
+  margin: 0 0 10px;
+  font-size: clamp(22px, 1.1rem + 0.4vw, 24px);
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+}
+
+/* Short text, at most 3 lines */
+#offices .office-card-text {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+  margin-bottom: 14px;
+  overflow: hidden;
+  font-size: 16px;
+}
+
+#offices .office-card-line {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 6px;
+  color: var(--navy);
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+/* Small icons (card and details page) */
+#offices .office-icon {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: var(--blue);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+#offices .office-card-price {
+  margin: 14px 0 20px;
+  color: var(--muted);
+  font-size: 15px;
+}
+
+#offices .office-card-price strong {
+  color: var(--navy);
+  font-size: 24px;
+  line-height: 1.2;
+}
+
+#offices .office-more {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 48px;
+  margin-top: auto; /* pushes the button to the bottom of the card */
+  white-space: nowrap;
+}
+
+#offices .office-more .office-icon {
+  stroke: currentColor;
+}
+
+#offices .office-more:focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: 3px;
+}
+
+/* Hover effects only for devices that can hover; no motion if the visitor prefers less. */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  #offices .office-card {
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+
+  #offices .office-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 24px rgba(16, 29, 53, 0.12);
+  }
+
+  #offices .office-card-photo img {
+    transition: transform 0.4s;
+  }
+
+  #offices .office-card:hover .office-card-photo img {
+    transform: scale(1.04);
+  }
+
+  #offices .office-more .office-icon {
+    transition: transform 0.2s;
+  }
+
+  #offices .office-more:hover .office-icon {
+    transform: translateX(4px);
+  }
+}
+
+/* ======================================================================
+   DETAILS PAGE (officedetails.html)
+   ====================================================================== */
+
+/* ---------- Space switcher (segmented control) ---------- */
+
+.office-page .office-switcher {
+  display: flex;
+  gap: 4px;
+  width: 100%;
+  margin-bottom: 32px;
+  padding: 4px;
+  border-radius: 16px;
+  background: var(--ice);
+}
+
+.office-page .office-tab {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  min-height: 44px;
+  padding: 8px 6px;
+  border-radius: 12px;
+  color: var(--navy);
+  text-align: center;
+  text-decoration: none;
+}
+
+.office-page .office-tab-name {
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.office-page .office-tab-cap {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.3;
+}
+
+/* Active tab: blue pill, white text (white on blue is 5.5:1, the 90% white line 4.7:1). */
+.office-page .office-tab[aria-current="page"] {
+  background: var(--blue);
+  color: #fff;
+  box-shadow: 0 2px 8px rgba(40, 85, 255, 0.3);
+}
+
+.office-page .office-tab[aria-current="page"] .office-tab-cap {
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.office-page .office-tab:focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: 2px;
+}
+
+/* Hover: white pill (only for devices that can hover). */
+@media (hover: hover) {
+  .office-page .office-tab:not([aria-current="page"]):hover {
+    background: #fff;
+  }
+}
+
+/* Colour change only, nothing moves. */
+@media (prefers-reduced-motion: no-preference) {
+  .office-page .office-tab {
+    transition: background-color 0.18s, color 0.18s;
+  }
+}
+
+/* Desktop: the track is as wide as its content, tabs at least 150px, pill shape. */
+@media (min-width: 640px) {
+  .office-page .office-switcher {
+    width: fit-content;
+    border-radius: 999px;
+  }
+
+  .office-page .office-tab {
+    flex: 0 0 auto;
+    min-width: 150px;
+    padding: 10px 20px;
+    border-radius: 999px;
+  }
+}
+
+/* Very narrow phones: the capacity line would not fit. */
+@media (max-width: 399px) {
+  .office-page .office-tab-cap {
+    display: none;
+  }
+}
+
+/* "We could not find that space" message */
+.office-page .office-missing ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.office-page .office-missing a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--blue);
+  font-weight: 700;
+}
+
+.office-page .office-missing {
+  max-width: 60ch;
+}
+
+.office-page noscript p {
+  padding: 20px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: var(--ice);
+}
+
+/* ---------- Details page: layout, gallery and information ---------- */
+
+.office-page .office-layout {
+  display: grid;
+  grid-template-columns: 1fr; /* phone and tablet: one column, gallery first, not sticky */
+  gap: 28px;
+}
+
+@media (min-width: 900px) {
+  .office-page .office-layout {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    gap: 56px;
+    align-items: start; /* a stretched grid item cannot be sticky */
+  }
+
+  /* Sticky gallery: it stays in view while the long right column scrolls and leaves
+     with its own grid row (it cannot move outside .office-layout).
+     No ancestor may use overflow hidden/auto/scroll or clip-path. */
+  .office-page .office-gallery {
+    position: sticky;
+    top: calc(var(--site-header-height) + 24px);
+    align-self: start;
+    z-index: 1; /* below the header (z-index 50) */
+  }
+
+  /* The gallery must fit on screen: viewport - header - gaps - thumbnails row. */
+  .office-page .office-photo {
+    max-height: calc(100vh - var(--site-header-height) - 170px);
+  }
+}
+
+/* ---------- Gallery ---------- */
+
+.office-page .office-gallery {
+  min-width: 0;
+}
+
+/* The large photo and the thumbnail row share the same width: the full width of the
+   gallery column. The wrapper has an explicit width of 100% and a fixed ratio, so a
+   height limit (max-height) CROPS the picture instead of making it narrower. */
+.office-page .office-photo {
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  overflow: hidden;
+  border-radius: 4px;
+  background: var(--border);
+}
+
+.office-page .office-photo-large {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Thumbnails: 5 equal buttons that fill exactly the width of the large photo.
+   On narrow screens the row scrolls sideways inside that same width. */
+.office-page .office-thumbs {
+  display: flex;
+  gap: 10px;
+  width: 100%;
+  margin-top: 12px;
+  overflow-x: auto;
+}
+
+.office-page .office-thumb {
+  flex: 1 0 72px;
+  aspect-ratio: 4 / 3;
+  padding: 0;
+  border: 0;
+  border-radius: 4px;
+  background: var(--border);
+  overflow: hidden;
+  cursor: pointer;
+  opacity: 0.75;
+}
+
+.office-page .office-thumb img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Selected thumbnail: blue outline drawn INSIDE the thumbnail, so it lines up with
+   the photo edges and is not cut off by the scrolling row. */
+.office-page .office-thumb[aria-current="true"] {
+  opacity: 1;
+  outline: 3px solid var(--blue);
+  outline-offset: -3px;
+}
+
+/* Keyboard focus: navy outline, also inside. */
+.office-page .office-thumb:focus-visible {
+  opacity: 1;
+  outline: 3px solid var(--navy);
+  outline-offset: -3px;
+}
+
+@media (hover: hover) {
+  .office-page .office-thumb:hover {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .office-page .office-thumb {
+    transition: opacity 0.2s;
+  }
+}
+
+/* ---------- Information ---------- */
+
+.office-page .office-info {
+  min-width: 0;
+}
+
+.office-page .office-tag {
+  display: inline-block;
+  margin: 0 0 12px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--chartreuse);
+}
+
+.office-page h1 {
+  margin: 0 0 14px;
+  font-size: clamp(28px, 1.2rem + 1.6vw, 40px); /* 28px phone -> 40px desktop, then stops */
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+}
+
+.office-page h2 {
+  margin: 28px 0 12px;
+  font-size: 18px;
+  line-height: 1.2;
+}
+
+.office-page .office-description {
+  margin-bottom: 18px;
+  font-size: 17px;
+}
+
+/* Feature chips */
+.office-page .office-features {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 18px;
+  padding: 0;
+  list-style: none;
+}
+
+.office-page .office-features li {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 14px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--ice);
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+/* Icons: simple outline style */
+.office-page .office-icon {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: var(--blue);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Capacity */
+.office-page .office-capacity {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  color: var(--navy);
+  font-size: 17px;
+}
+
+.office-page .office-label {
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+/* Prices */
+.office-page .office-prices {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin: 0;
+}
+
+.office-page .office-prices > div {
+  padding: 14px 16px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: var(--ice);
+}
+
+.office-page .office-prices dt {
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.office-page .office-prices dd {
+  margin: 4px 0 0;
+}
+
+.office-page .office-prices strong {
+  display: block;
+  font-size: 26px;
+  line-height: 1.2;
+}
+
+.office-page .office-prices span {
+  display: block;
+  margin-top: 4px;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+.office-page .office-prices .office-nowrap {
+  display: inline;
+  margin: 0;
+  white-space: nowrap;
+}
+
+/* Location */
+.office-page .office-location {
+  display: flex;
+  gap: 12px;
+}
+
+.office-page .office-pin {
+  width: 24px;
+  height: 24px;
+  margin-top: 3px;
+}
+
+.office-page .office-location p,
+.office-page .office-location address {
+  margin: 0;
+  font-style: normal;
+}
+
+.office-page .office-area {
+  color: var(--navy);
+  font-weight: 700;
+}
+
+.office-page .office-getting {
+  margin-top: 4px;
+  font-size: 16px;
+}
+
+.office-page .office-map {
+  display: block;
+  width: 100%;
+  height: clamp(220px, 28vw, 300px);
+  margin-top: 14px;
+  border: 0;
+  border-radius: 4px;
+  background: var(--ice);
+}
+
+.office-page .office-map-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 16px;
+  margin: 8px 0 0;
+}
+
+.office-page .office-directions {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding-inline: 18px;
+  border: 1.5px solid var(--navy);
+  border-radius: 3px;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.office-page .office-directions .office-icon {
+  stroke: currentColor;
+}
+
+.office-page .office-note {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+/* Text for screen readers only */
+.office-page .office-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Book button: text and arrow on one line */
+.office-page .office-book {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 48px;
+  margin-top: 28px;
+  padding-inline: 28px;
+  white-space: nowrap;
+}
+
+.office-page .office-book .office-icon {
+  width: 20px;
+  height: 20px;
+  stroke: currentColor;
+}
+
+@media (hover: hover) {
+  .office-page .office-directions:hover {
+    background: var(--navy);
+    color: #fff;
+  }
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .office-page .office-book .office-icon {
+    transition: transform 0.2s;
+  }
+
+  .office-page .office-book:hover .office-icon {
+    transform: translateX(4px);
+  }
+}
+
+/* Keyboard focus on links and buttons inside the offices */
+.office-page .office-directions:focus-visible,
+.office-page .office-book:focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: 3px;
+}
+
+/* ---------- Phones ---------- */
+
+@media (max-width: 639px) {
+
+  .office-page .office-book {
+    width: 100%;
+  }
+
+  .office-page .office-prices strong {
+    font-size: 24px;
+  }
+}
